@@ -12,7 +12,7 @@ spec:
         app.kubernetes.io/name: sample-spring-k8s
     spec:
       containers:
-        - image: piomin/sample-spring-k8s
+        - image: piomin/sample-spring-k8s-ch5
           name: sample-spring-k8s
           ports:
             - containerPort: 8080

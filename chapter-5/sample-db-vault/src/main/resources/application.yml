@@ -1,6 +1,8 @@
 spring:
   application:
     name: sample-db-vault
+  config:
+    import: vault://
   datasource:
     url: jdbc:postgresql://postgres:5432/postgres
 #  jpa:

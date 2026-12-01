@@ -13,3 +13,10 @@ manifests:
     - k8s/configmap.yaml
     - k8s/deployment.yaml
     - k8s/service.yaml
+profiles:
+  - name: secrets-store
+    manifests:
+      rawYaml:
+        - k8s/configmap.yaml
+        - k8s/deployment-ss.yaml
+        - k8s/service.yaml
