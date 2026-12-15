@@ -19,9 +19,12 @@ spec:
         server: 'https://kubernetes.default.svc'
       project: default
       source:
-        repoURL: 'https://charts.bitnami.com/bitnami'
-        targetRevision: 16.1.2
-        chart: postgresql
+        repoURL: 'registry-1.docker.io/cloudpirates'
+        targetRevision: 0.24.1
+        chart: postgres
+        helm:
+          valuesObject:
+            fullnameOverride: postgresql-{{ .env }}
       syncPolicy:
         automated:
           prune: true
