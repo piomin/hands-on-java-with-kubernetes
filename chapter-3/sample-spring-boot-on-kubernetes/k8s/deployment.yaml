@@ -27,6 +27,8 @@ spec:
         env:
 #          - name: JAVA_TOOL_OPTIONS
 #            value: -Xmx384m -Xms384m -XX:ReservedCodeCacheSize=150M
+#          - name: JAVA_TOOL_OPTIONS
+#            value: -XX:MaxRAMPercentage=75.0
 #          - name: BPL_JVM_THREAD_COUNT
 #            value: "50"
           - name: MONGO_DATABASE
