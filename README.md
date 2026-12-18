@@ -11,7 +11,7 @@ This repository contains sample Java applications for "Hands-On Java with Kubern
 
 To get a book, go to the following website: [Hands-On Java with Kubernetes](https://leanpub.com/hands-on-java-with-kubernetes).
 
-<img src="cover-1.png" alt="Cover" style="width: 40%;" />
+<img src="cover.png" alt="Cover" style="width: 40%;" />
 
 ## Repository structure
 The repository is divided into catalogs, each of which is assigned to a specific chapter in the book.
