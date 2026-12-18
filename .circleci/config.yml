@@ -52,10 +52,9 @@ jobs:
       - run:
           name: Install Helm Charts
           command: |
-            helm repo add bitnami https://charts.bitnami.com/bitnami
             helm repo add jetstack https://charts.jetstack.io
             helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-            helm install my-db bitnami/postgresql
+            helm install my-db oci://registry-1.docker.io/cloudpirates/postgres --version 0.24.1
             helm install cert-manager --namespace cert-manager --set crds.enabled=true --create-namespace jetstack/cert-manager
             helm install my-kube-prometheus-stack prometheus-community/kube-prometheus-stack -n monitoring --create-namespace
       - run:

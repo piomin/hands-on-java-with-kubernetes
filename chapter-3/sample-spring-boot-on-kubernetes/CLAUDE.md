@@ -45,7 +45,16 @@ Walkthrough of the Spring Boot exercises from chapter 3 of the book "Hands-on Ja
    kubectl port-forward svc/kube-prometheus-stack-prometheus 9090 -n monitoring
    ```
    The target `sample-spring-boot-on-kubernetes` should appear in Status -> Target health.
-7. Clean up only on explicit user request, or after the user confirms at the end of the run:
+7. HPA (book: chapter 7, "Autoscaling with Horizontal Pod Autoscaler"; optional, needs the Minikube `metrics-server` add-on and `k6`). `k8s/hpa.yaml` is not in `skaffold.yaml` on purpose, apply it by hand:
+   ```shell
+   minikube addons enable metrics-server
+   kubectl apply -f k8s/hpa.yaml
+   kubectl port-forward svc/sample-spring-boot-on-kubernetes 8080 &
+   k6 run --vus 50 --duration 3m k8s/load-tests.js
+   kubectl get hpa sample-spring-boot-on-kubernetes --watch
+   ```
+   The CPU utilization is measured against the `200m` request, so the replicas grow from 1 up to 4 under load and shrink back about two minutes after it stops (`scaleDown.stabilizationWindowSeconds: 120`). `kubectl delete -f k8s/hpa.yaml` removes it.
+8. Clean up only on explicit user request, or after the user confirms at the end of the run:
    ```shell
    skaffold delete        # removes the app, MongoDB and the ServiceMonitor
    ```
