@@ -16,10 +16,9 @@ Walkthrough of the Quarkus exercises from chapter 4 of the book "Hands-on Java w
    curl http://localhost:8080/persons
    ```
    `GET /persons` returns the six persons inserted by Liquibase.
-2. Install PostgreSQL on the cluster with the release name `person-db` and the user and database `quarkus` (the app connects to `person-db-postgresql:5432`; the generated password lands in the `Secret` `person-db-postgresql`, key `password`):
+2. Install PostgreSQL on the cluster with the release name `person-db` and the user and database `quarkus` (the app connects to `person-db-postgres:5432`; the generated password lands in the `Secret` `person-db-postgres`, key `postgres-password`):
    ```shell
-   helm repo add bitnami https://charts.bitnami.com/bitnami
-   helm install person-db bitnami/postgresql --set auth.username=quarkus --set auth.database=quarkus
+   helm install person-db oci://registry-1.docker.io/cloudpirates/postgres --version 0.24.1 --set auth.username=quarkus --set auth.database=quarkus
    ```
    If the Spring sample of this chapter installed `person-db` with the user `spring`, uninstall it first (ask the user), the credentials would not match.
 3. Build, push the image and deploy (the `quarkus.kubernetes.*` properties, `mutable-jar` and the live-reload password are already in `application.properties`):
@@ -61,7 +60,7 @@ Walkthrough of the Quarkus exercises from chapter 4 of the book "Hands-on Java w
 At the end of a run, always print a short summary for the user with these three parts, then ask whether to clean up:
 
 1. **What was built and deployed:** the image (`<DOCKER_USERNAME>/sample-quarkus-app-with-db:1.0-SNAPSHOT`), the `Deployment`, `Service` (`NodePort`), liquibase init `Job` and RBAC objects generated from the extensions, the PostgreSQL release `person-db`, and whether a remote-dev or Mirrord session was started.
-2. **Where it is:** cluster context (`minikube`), namespace (`default`), registry (`docker.io/<DOCKER_USERNAME>`), the manifest file `target/kubernetes/kubernetes.yml`, the database service `person-db-postgresql:5432`.
+2. **Where it is:** cluster context (`minikube`), namespace (`default`), registry (`docker.io/<DOCKER_USERNAME>`), the manifest file `target/kubernetes/kubernetes.yml`, the database service `person-db-postgres:5432`.
 3. **How to test it:** `kubectl get pod,job,svc`, `kubectl port-forward svc/sample-quarkus-app-with-db 8080:80`, `curl http://localhost:8080/persons`, `/q/health/ready`, `/q/metrics`, `/q/swagger-ui`, `mvn verify -Dit.test=PersonTestOnKubernetesIT`. Say which of these you ran and what they returned.
 
 ## Rules for agents
