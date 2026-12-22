@@ -12,7 +12,7 @@ jobs:
           command: git fetch --no-filter --refetch
       - run:
           name: Analyze on SonarCloud
-          command: mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -DskipTests
+          command: mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -DskipTests -DskipITs
   deploy-k8s:
     executor: vm
     steps:
