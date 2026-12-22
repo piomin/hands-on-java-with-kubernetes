@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 @RestController
 @RequestMapping("/hello")
@@ -26,7 +26,7 @@ public class DemoController {
     public DemoController(DemoProperties properties,
                           PodUtils<Pod> utils,
                           SampleQuarkusK8sClient client) {
-        this.delay = new Random().nextLong(50, 200);
+        this.delay = ThreadLocalRandom.current().nextLong(50, 200);
         this.properties = properties;
         this.utils = utils;
         this.client = client;

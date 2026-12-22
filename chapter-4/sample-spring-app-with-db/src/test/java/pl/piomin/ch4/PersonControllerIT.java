@@ -8,9 +8,9 @@ import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTe
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.test.web.servlet.client.RestTestClient;
-import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import pl.piomin.ch4.domain.Person;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -26,8 +26,7 @@ public class PersonControllerIT {
 
     @Container
     @ServiceConnection
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17")
-            .withExposedPorts(5432);
+    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17");
 
     @Test
     @Order(1)

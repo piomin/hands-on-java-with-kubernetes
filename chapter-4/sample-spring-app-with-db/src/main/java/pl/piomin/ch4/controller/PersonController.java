@@ -22,7 +22,7 @@ public class PersonController {
     @GetMapping
     public List<Person> getAll() {
         LOG.info("Get all persons");
-        return (List<Person>) repository.findAll();
+        return repository.findAll();
     }
 
     @GetMapping("/{id}")
