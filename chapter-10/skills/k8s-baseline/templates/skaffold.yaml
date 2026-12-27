@@ -1,0 +1,35 @@
+# Skaffold configuration for a Spring Boot service on a local cluster (book chapter 4).
+# Replace __IMAGE_NAME__ (for example <docker-user>/<app>) and __APP_NAME__.
+apiVersion: skaffold/v4beta13
+kind: Config
+metadata:
+  name: __APP_NAME__
+build:
+  local:
+    # Local Minikube/Kind: no registry push needed.
+    push: false
+  artifacts:
+    - image: __IMAGE_NAME__
+      buildpacks:
+        builder: paketobuildpacks/builder-noble-java-tiny:latest
+        env:
+          - "BP_JVM_VERSION=25"
+manifests:
+  rawYaml:
+    - k8s/deployment.yaml
+deploy:
+  kubectl: {}
+profiles:
+  # Install the database once with: skaffold run --status-check=false -p=postgres
+  # then work with plain "skaffold dev" (only the application is redeployed).
+  - name: postgres
+    deploy:
+      helm:
+        releases:
+          - name: __DB_RELEASE__
+            remoteChart: oci://registry-1.docker.io/cloudpirates/postgres
+            version: 0.24.1
+            wait: false
+            setValues:
+              auth.username: postgres
+              auth.database: postgres

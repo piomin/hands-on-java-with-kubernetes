@@ -1,0 +1,20 @@
+# ServiceMonitor for a Spring Boot service whose Actuator runs on the "mgmt" port (book chapter 3).
+# Needs the kube-prometheus-stack CRDs, so install the stack first.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: __APP_NAME__
+  labels:
+    app: __APP_NAME__
+    # The kube-prometheus-stack release selects ServiceMonitors by this label.
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app: __APP_NAME__
+  endpoints:
+    - scheme: http
+      port: mgmt
+      path: /actuator/prometheus
+      interval: 10s
+      honorLabels: true
