@@ -26,7 +26,8 @@ jobs:
             sudo update-alternatives --set javac /usr/lib/jvm/java-25-openjdk-amd64/bin/javac
             java -version
             export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
-      - helm/install_helm_client
+      - helm/install_helm_client:
+          version: v4.3.3
       - run:
           name: Install Kubectl
           command: |
