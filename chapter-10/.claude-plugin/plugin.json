@@ -1,0 +1,11 @@
+{
+  "name": "java-k8s",
+  "version": "1.0.0",
+  "description": "Skills and subagents for building, hardening, deploying and troubleshooting Spring Boot and Quarkus applications on Kubernetes. Distilled from the book \"Hands-on Java with Kubernetes\".",
+  "author": {
+    "name": "Piotr Minkowski",
+    "url": "https://github.com/piomin"
+  },
+  "repository": "https://github.com/piomin/hands-on-java-with-kubernetes",
+  "keywords": ["java", "spring-boot", "quarkus", "kubernetes", "istio", "tekton", "argocd", "gitops"]
+}

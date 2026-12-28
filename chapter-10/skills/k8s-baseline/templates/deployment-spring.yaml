@@ -1,0 +1,98 @@
+# Golden Deployment + Service for a Spring Boot service (book chapter 3, sample-spring-boot-on-kubernetes).
+# Replace __APP_NAME__ and __IMAGE__ (use a version or commit SHA tag, never "latest").
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: __APP_NAME__
+  labels:
+    app: __APP_NAME__
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: __APP_NAME__
+  template:
+    metadata:
+      labels:
+        app: __APP_NAME__
+    spec:
+      # preStop sleep counts toward this value; Spring's shutdown phase timeout (20s) must fit in the rest.
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: __APP_NAME__
+          image: __IMAGE__
+          ports:
+            - containerPort: 8080
+              name: http
+            - containerPort: 8081
+              name: mgmt
+          env:
+            # Heap as a percentage of the container memory limit. Never 100%; use 50-60% with many threads or direct buffers.
+            - name: JAVA_TOOL_OPTIONS
+              value: -XX:MaxRAMPercentage=75.0
+            - name: DATABASE_NAME
+              value: postgres
+            - name: DATABASE_USER
+              value: postgres
+            - name: DATABASE_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: __DB_RELEASE__-postgres
+                  key: postgres-password
+          # Startup: gives a slow JVM up to 150 s (30 x 5 s) before liveness takes over.
+          startupProbe:
+            httpGet:
+              port: 8081
+              path: /actuator/health/liveness
+              scheme: HTTP
+            periodSeconds: 5
+            failureThreshold: 30
+          # Liveness: no external dependencies, only "is this process alive".
+          livenessProbe:
+            httpGet:
+              port: 8081
+              path: /actuator/health/liveness
+              scheme: HTTP
+            timeoutSeconds: 1
+            periodSeconds: 10
+            failureThreshold: 3
+          # Readiness on the main port, only critical dependencies.
+          readinessProbe:
+            httpGet:
+              port: 8080
+              path: /readiness
+              scheme: HTTP
+            timeoutSeconds: 1
+            periodSeconds: 10
+            failureThreshold: 3
+          # Wait for endpoint removal to propagate before SIGTERM reaches the app.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
+          resources:
+            # Memory request equals limit: no node over-commitment, no surprise OOM kill.
+            requests:
+              memory: 512Mi
+              cpu: 200m
+            limits:
+              memory: 512Mi
+              # CPU limit is optional and risky for JVM startup; if set, keep it generous (see k8s-baseline/jvm-resources).
+              # cpu: "2"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: __APP_NAME__
+  labels:
+    app: __APP_NAME__
+spec:
+  type: ClusterIP
+  selector:
+    app: __APP_NAME__
+  ports:
+    # Port names matter: ServiceMonitor refers to "mgmt", Istio to the "http" prefix.
+    - port: 8080
+      name: http
+    - port: 8081
+      name: mgmt

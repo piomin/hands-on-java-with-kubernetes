@@ -1,0 +1,37 @@
+# HorizontalPodAutoscaler for a CPU-bound REST service (book chapter 7).
+# Utilization is measured against the CPU REQUEST of the container, not the limit.
+# With a request of 200m and a 70% target the HPA adds replicas above about 140m average usage per pod.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: __APP_NAME__
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: __APP_NAME__
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    # If the pod has a sidecar (Istio), use type: ContainerResource with "container: __APP_NAME__" instead,
+    # otherwise the sidecar CPU is added to the pod metric.
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 30
+    scaleDown:
+      # Slow, step-by-step scale-down gives each pod time for graceful shutdown.
+      stabilizationWindowSeconds: 120
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 60
