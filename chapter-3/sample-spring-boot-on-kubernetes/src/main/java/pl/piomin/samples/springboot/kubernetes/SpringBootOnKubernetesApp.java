@@ -9,6 +9,8 @@ import pl.piomin.samples.springboot.kubernetes.domain.Gender;
 import pl.piomin.samples.springboot.kubernetes.domain.Person;
 import pl.piomin.samples.springboot.kubernetes.repository.PersonRepository;
 
+import java.util.List;
+
 @SpringBootApplication
 @EnableMongoRepositories
 public class SpringBootOnKubernetesApp implements ApplicationListener<ApplicationReadyEvent> {
@@ -26,11 +28,12 @@ public class SpringBootOnKubernetesApp implements ApplicationListener<Applicatio
     @Override
     public void onApplicationEvent(ApplicationReadyEvent applicationReadyEvent) {
         if (repository.count() == 0) {
-            repository.save(new Person(null, "XXX", "FFF", 20, Gender.MALE));
-            repository.save(new Person(null, "AAA", "EEE", 30, Gender.MALE));
-            repository.save(new Person(null, "ZZZ", "DDD", 40, Gender.FEMALE));
-            repository.save(new Person(null, "BBB", "CCC", 50, Gender.MALE));
-            repository.save(new Person(null, "YYY", "JJJ", 60, Gender.FEMALE));
+            repository.saveAll(List.of(
+                    new Person(null, "XXX", "FFF", 20, Gender.MALE),
+                    new Person(null, "AAA", "EEE", 30, Gender.MALE),
+                    new Person(null, "ZZZ", "DDD", 40, Gender.FEMALE),
+                    new Person(null, "BBB", "CCC", 50, Gender.MALE),
+                    new Person(null, "YYY", "JJJ", 60, Gender.FEMALE)));
         }
     }
 }

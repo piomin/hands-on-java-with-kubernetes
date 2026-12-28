@@ -7,8 +7,8 @@ spec:
           - name: DATABASE_PASS
             valueFrom:
               secretKeyRef:
-                key: password
-                name: person-db-postgresql
+                key: postgres-password
+                name: person-db-postgres
           resources:
             requests:
               memory: 384Mi

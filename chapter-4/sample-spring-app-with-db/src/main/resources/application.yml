@@ -4,7 +4,7 @@ spring:
   lifecycle:
     timeout-per-shutdown-phase: 20s
   datasource:
-    url: jdbc:postgresql://person-db-postgresql:5432/${DATABASE_NAME}
+    url: jdbc:postgresql://person-db-postgres:5432/${DATABASE_NAME}
     username: ${DATABASE_USER}
     password: ${DATABASE_PASS}
   jpa:

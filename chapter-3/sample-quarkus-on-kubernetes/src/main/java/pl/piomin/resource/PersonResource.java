@@ -3,7 +3,6 @@ package pl.piomin.resource;
 import pl.piomin.domain.Person;
 import pl.piomin.repository.PersonRepository;
 
-import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -14,7 +13,7 @@ import java.util.List;
 @Path("/persons")
 public class PersonResource {
 
-    PersonRepository personRepository;
+    private final PersonRepository personRepository;
 
     public PersonResource(PersonRepository personRepository) {
         this.personRepository = personRepository;

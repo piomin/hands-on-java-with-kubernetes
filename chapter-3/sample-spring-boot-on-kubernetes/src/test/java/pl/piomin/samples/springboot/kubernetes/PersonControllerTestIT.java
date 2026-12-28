@@ -28,7 +28,7 @@ public class PersonControllerTestIT {
 
     @Container
     @ServiceConnection
-    static MongoDBContainer mongodb = new MongoDBContainer("mongo:8.2");
+    static MongoDBContainer mongodb = new MongoDBContainer("mongo:8.2").withReplicaSet();
 
     @Autowired
     RestTestClient restTestClient;

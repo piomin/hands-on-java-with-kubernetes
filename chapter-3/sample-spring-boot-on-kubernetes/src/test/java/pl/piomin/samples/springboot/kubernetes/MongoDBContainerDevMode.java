@@ -13,7 +13,7 @@ public class MongoDBContainerDevMode {
     @ServiceConnection
     @RestartScope
     MongoDBContainer mongoDBContainer() {
-        return new MongoDBContainer("mongo:8.2");
+        return new MongoDBContainer("mongo:8.2").withReplicaSet();
     }
 
 }

@@ -7,7 +7,7 @@ Walkthrough of the Spring Boot exercises from chapter 4 of the book "Hands-on Ja
 - JDK 25, Maven 3.9+, Docker (Testcontainers and Buildpacks), `kubectl`, `minikube` (docker driver), `helm`, `skaffold`.
 - A Docker Hub account and `docker login` done. Get the login with `docker info | grep Username` and use it as `<DOCKER_USERNAME>`. `skaffold.yaml` uses the image `piomin/sample-spring-app-with-db`; replace `piomin` with `<DOCKER_USERNAME>` if it is different (also in `image.repository` of the Helm release).
 - Unless told otherwise, the target cluster is a local Minikube. Check `kubectl config current-context` is `minikube` before any deploy.
-- The database release must be named `person-db` with the user and database `spring` (the app connects to `person-db-postgresql:5432`). If the Quarkus sample of this chapter installed `person-db` with the user `quarkus`, uninstall it first (ask the user), the credentials would not match.
+- The database release must be named `person-db` with the user and database `spring` (the app connects to `person-db-postgres:5432`). If the Quarkus sample of this chapter installed `person-db` with the user `quarkus`, uninstall it first (ask the user), the credentials would not match.
 
 ## Step by step
 
@@ -17,8 +17,7 @@ Walkthrough of the Spring Boot exercises from chapter 4 of the book "Hands-on Ja
    ```
 2. Install the database (the JKube exercise needs it first; the book installs it in the Skaffold section with the `postgres` profile, the result is the same):
    ```shell
-   helm repo add bitnami https://charts.bitnami.com/bitnami
-   helm install person-db bitnami/postgresql --set auth.username=spring --set auth.database=spring
+   helm install person-db oci://registry-1.docker.io/cloudpirates/postgres --version 0.24.1 --set auth.username=spring --set auth.database=spring
    ```
 3. Eclipse JKube (book: "Integrate Eclipse JKube with Spring Boot"). Generate the manifests, build the image and deploy, then debug and watch:
    ```shell
@@ -54,7 +53,7 @@ Walkthrough of the Spring Boot exercises from chapter 4 of the book "Hands-on Ja
 At the end of a run, always print a short summary for the user with these three parts, then ask whether to clean up:
 
 1. **What was built and deployed:** the image (`<DOCKER_USERNAME>/sample-spring-app-with-db`), the app `Deployment` and `Service` (port `8080`) and the PostgreSQL release `person-db`, and whether they came from Skaffold or JKube.
-2. **Where it is:** cluster context (`minikube`), namespace (`default`), registry (`docker.io/<DOCKER_USERNAME>`), the database service `person-db-postgresql:5432`, `skaffold.yaml` or `target/classes/META-INF/jkube/kubernetes/`.
+2. **Where it is:** cluster context (`minikube`), namespace (`default`), registry (`docker.io/<DOCKER_USERNAME>`), the database service `person-db-postgres:5432`, `skaffold.yaml` or `target/classes/META-INF/jkube/kubernetes/`.
 3. **How to test it:** `kubectl get pod,svc`, `kubectl port-forward svc/<SERVICE_NAME> 8080`, `curl http://localhost:8080/persons`, `/actuator/health/readiness`, `/swagger-ui.html`, `mvn verify` for the Testcontainers tests. Say which of these you ran and what they returned.
 
 ## Rules for agents

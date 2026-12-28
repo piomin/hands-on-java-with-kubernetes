@@ -22,8 +22,8 @@ manifests:
           envs[1].name: DATABASE_NAME
           envs[1].value: spring
           extraEnvVarsSecret[0].envVarName: DATABASE_PASS
-          extraEnvVarsSecret[0].key: password
-          extraEnvVarsSecret[0].name: person-db-postgresql
+          extraEnvVarsSecret[0].key: postgres-password
+          extraEnvVarsSecret[0].name: person-db-postgres
           image.repository: piomin/sample-spring-app-with-db
           image.tag: latest
           resources.requests.memory: 384Mi
@@ -37,9 +37,8 @@ profiles:
       helm:
         releases:
           - name: person-db
-            remoteChart: postgresql
-            version: 16.0.1
+            remoteChart: oci://registry-1.docker.io/cloudpirates/postgres
+            version: 0.24.1
             setValues:
               auth.database: spring
               auth.username: spring
-            repo: https://charts.bitnami.com/bitnami

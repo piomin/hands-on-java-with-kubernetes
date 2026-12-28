@@ -1,0 +1,43 @@
+# Golden application.yml for a Spring Boot service on Kubernetes (book chapter 3).
+# Replace <APP_NAME>. Keep only the dependencies that really make the pod unable to serve traffic in readiness.
+spring:
+  application:
+    name: <APP_NAME>
+  lifecycle:
+    # Must be shorter than terminationGracePeriodSeconds in the Deployment (30s) minus the preStop sleep.
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    # Credentials come from the environment (Secret), never from this file.
+    url: jdbc:postgresql://${DATABASE_HOST:postgres}:5432/${DATABASE_NAME}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASS}
+    hikari:
+      # Fail fast when the database is down so the readiness probe reacts instead of hanging.
+      connection-timeout: 2000
+      initialization-fail-timeout: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expose only what is needed. Never "*" outside a demo.
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          # Critical dependencies only. Liveness must never depend on external systems.
+          include: readinessState,db
+          # Readiness answers on the main port (8080) even though management runs on 8081.
+          additional-path: server:/readiness
+  server:
+    # Actuator on a separate port, not reachable through the public Service/Ingress.
+    port: 8081
+
+# JSON logs on stdout (Elastic Common Schema); the cluster log agent collects them.
+logging:
+  structured:
+    format:
+      console: ecs

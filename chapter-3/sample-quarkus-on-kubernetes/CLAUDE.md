@@ -10,13 +10,12 @@ Walkthrough of the Quarkus exercises from chapter 3 of the book "Hands-on Java w
 
 ## Step by step
 
-1. Install the monitoring stack first, the `ServiceMonitor` CRD comes with it (book: "Collecting Metrics with Prometheus"), and PostgreSQL with the release name `my-db` (the app connects to `my-db-postgresql:5432`):
+1. Install the monitoring stack first, the `ServiceMonitor` CRD comes with it (book: "Collecting Metrics with Prometheus"), and PostgreSQL with the release name `my-db` (the app connects to `my-db-postgres:5432`):
    ```shell
    helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
    helm install kube-prometheus-stack prometheus-community/kube-prometheus-stack -n monitoring --create-namespace
    kubectl get pod -n monitoring
-   helm repo add bitnami https://charts.bitnami.com/bitnami
-   helm install my-db bitnami/postgresql
+   helm install my-db oci://registry-1.docker.io/cloudpirates/postgres --version 0.24.1
    ```
 2. Build and run the tests without deploying (Docker must be running):
    ```shell
@@ -60,7 +59,7 @@ Walkthrough of the Quarkus exercises from chapter 3 of the book "Hands-on Java w
 At the end of a run, always print a short summary for the user with these three parts, then ask whether to clean up:
 
 1. **What was built and deployed:** the image (`<DOCKER_USERNAME>/sample-quarkus-on-kubernetes:1.0`), the `Deployment`, `Service`, liquibase init `Job` and `ServiceMonitor` generated from the extensions, and the PostgreSQL release `my-db` and the `kube-prometheus-stack` release the app depends on.
-2. **Where it is:** cluster context (`minikube`), namespace (`default`), registry (`docker.io/<DOCKER_USERNAME>`), the manifest file `target/kubernetes/kubernetes.yml`, the database service `my-db-postgresql:5432`.
+2. **Where it is:** cluster context (`minikube`), namespace (`default`), registry (`docker.io/<DOCKER_USERNAME>`), the manifest file `target/kubernetes/kubernetes.yml`, the database service `my-db-postgres:5432`.
 3. **How to test it:** `kubectl get pod,job,svc`, `kubectl port-forward svc/sample-quarkus-on-kubernetes 8080:80`, `curl http://localhost:8080/persons`, `/q/health/ready`, `/q/metrics`, `/q/swagger-ui`, `mvn verify -Dit.test=PersonTestOnKubernetesIT`, the Prometheus target. Say which of these you ran and what they returned.
 
 ## Rules for agents

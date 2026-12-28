@@ -22,6 +22,7 @@ public class ListenerService {
         try {
             Thread.sleep(10);
         } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
             throw new RuntimeException(e);
         }
         LOG.info("Processed: key={}, partition={}", key, partition);

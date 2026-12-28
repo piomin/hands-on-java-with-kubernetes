@@ -14,8 +14,8 @@ import java.util.List;
 @Path("/persons")
 public class PersonResource {
 
-    private Logger log;
-    private PersonRepository personRepository;
+    private final Logger log;
+    private final PersonRepository personRepository;
 
     public PersonResource(PersonRepository personRepository, Logger log) {
         this.personRepository = personRepository;

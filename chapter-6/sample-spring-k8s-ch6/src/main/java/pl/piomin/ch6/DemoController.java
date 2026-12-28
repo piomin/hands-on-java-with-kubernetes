@@ -1,10 +1,6 @@
 package pl.piomin.ch6;
 
 import io.fabric8.kubernetes.api.model.Pod;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.actuate.info.InfoContributor;
-import org.springframework.cloud.kubernetes.commons.AbstractKubernetesInfoContributor;
 import org.springframework.cloud.kubernetes.commons.PodUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,11 +13,11 @@ import java.util.concurrent.ThreadLocalRandom;
 @RequestMapping("/hello")
 public class DemoController {
 
-    private PodUtils<Pod> utils;
-    private DemoProperties properties;
-    private SampleQuarkusK8sClient client;
+    private final PodUtils<Pod> utils;
+    private final DemoProperties properties;
+    private final SampleQuarkusK8sClient client;
 
-    private long delay;
+    private final long delay;
 
     public DemoController(DemoProperties properties,
                           PodUtils<Pod> utils,
