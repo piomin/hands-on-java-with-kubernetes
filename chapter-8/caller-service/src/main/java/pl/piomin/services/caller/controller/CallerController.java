@@ -39,20 +39,18 @@ public class CallerController {
     @GetMapping("/ping-with-random-error")
     public ResponseEntity<String> pingWithRandomError() {
         LOGGER.info("Ping with random error: version={}", version);
-        ResponseEntity<String> responseEntity = restClient.get()
-                .uri("http://callme-service:8080/callme/ping-with-random-error")
-                .retrieve()
-                .toEntity(String.class);
-        LOGGER.info("Calling: responseCode={}, response={}", responseEntity.getStatusCode(), responseEntity.getBody());
-        return new ResponseEntity<>("I'm caller-service " + version + ". Calling... " +
-                responseEntity.getBody(), responseEntity.getStatusCode());
+        return forward("http://callme-service:8080/callme/ping-with-random-error");
     }
 
     @GetMapping("/ping-with-random-delay")
     public ResponseEntity<String> pingWithRandomDelay() {
         LOGGER.info("Ping with random delay: version={}", version);
+        return forward("http://callme-service:8080/callme/ping-with-random-delay");
+    }
+
+    private ResponseEntity<String> forward(String uri) {
         ResponseEntity<String> responseEntity = restClient.get()
-                .uri("http://callme-service:8080/callme/ping-with-random-delay")
+                .uri(uri)
                 .retrieve()
                 .toEntity(String.class);
         LOGGER.info("Calling: responseCode={}, response={}", responseEntity.getStatusCode(), responseEntity.getBody());

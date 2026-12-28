@@ -21,10 +21,10 @@ public class GreetingResource {
     }
 
     @ConfigProperty(name = "custom.property")
-    private String customProperty;
+    String customProperty;
 
     @ConfigProperty(name = "custom.secure-property", defaultValue = "NOT_FOUND")
-    private String customSecureProperty;
+    String customSecureProperty;
 
     @GET
     @Path("/custom")

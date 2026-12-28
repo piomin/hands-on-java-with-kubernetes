@@ -10,10 +10,10 @@ import java.util.Map;
 public class ConfigResource {
 
     @ConfigProperty(name = "simple.property", defaultValue = "NOT_FOUND")
-    private String customProperty;
+    String customProperty;
 
     @ConfigProperty(name = "secure.property", defaultValue = "NOT_FOUND")
-    private String customSecureProperty;
+    String customSecureProperty;
 
     @GET
     public Map<String, String> displayConfig() {

@@ -8,10 +8,10 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import org.testcontainers.shaded.com.fasterxml.jackson.databind.ObjectMapper;
 import pl.piomin.ch9.controller.PersonController;
 import pl.piomin.ch9.domain.Person;
 import pl.piomin.ch9.repository.PersonRepository;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Optional;
 
@@ -24,7 +24,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(PersonController.class)
 public class PersonControllerUnitTests {
 
-    ObjectMapper mapper = new ObjectMapper();
+    @Autowired
+    JsonMapper mapper;
 
     @Autowired
     MockMvc mvc;
