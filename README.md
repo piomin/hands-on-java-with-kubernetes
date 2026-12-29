@@ -54,3 +54,8 @@ To build the apps with integration tests run the command below. But you need to 
 ```shell
 mvn clean verify
 ```
+
+The Quarkus app from Chapter 7 is deployed and tested on Knative only with the `knative` profile. It needs a cluster with Knative Serving and Kourier, and the `DOCKER_LOGIN` and `DOCKER_PASSWORD` environment variables with your Docker Hub credentials, because the image is pushed there:
+```shell
+mvn clean verify -Pknative -pl chapter-7/sample-quarkus-k8s-ch7
+```
