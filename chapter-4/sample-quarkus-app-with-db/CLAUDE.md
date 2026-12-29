@@ -46,8 +46,9 @@ Walkthrough of the Quarkus exercises from chapter 4 of the book "Hands-on Java w
    curl http://<NODEPORT_ADDRESS>/persons -H "X-Forward-To-Local:true"
    ```
    `config.json` forwards only requests with the header `X-Forward-To-Local: true` to the local process. Revert the three properties afterwards, otherwise Dev Services stop starting the local database.
-7. Integration test against the deployment (only after step 3):
+7. Integration tests. `PersonRepositoryIT` and `PersonResourceIT` need only Docker (Dev Services start PostgreSQL), `PersonTestOnKubernetesIT` needs the deployment (only after step 3):
    ```shell
+   mvn verify -Dit.test='PersonRepositoryIT,PersonResourceIT'
    mvn verify -Dit.test=PersonTestOnKubernetesIT
    ```
 8. Clean up only on explicit user request, or after the user confirms at the end of the run:
