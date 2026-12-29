@@ -98,6 +98,34 @@ jobs:
           name: Delete Kind Cluster
           command: |
             kind delete cluster --name c2
+      - run:
+          name: Create Kind Cluster
+          command: |
+            kind create cluster --name c3
+      - run:
+          name: Install Knative Serving
+          command: |
+            KNATIVE_VERSION=v1.24.2
+            KOURIER_VERSION=v1.24.2
+            KNATIVE_RELEASES=https://storage.googleapis.com/knative-releases
+            kubectl apply -f ${KNATIVE_RELEASES}/serving/previous/${KNATIVE_VERSION}/serving-crds.yaml
+            kubectl wait --for=condition=Established crd -l knative.dev/crd-install=true --timeout=60s
+            kubectl apply -f ${KNATIVE_RELEASES}/serving/previous/${KNATIVE_VERSION}/serving-core.yaml
+            kubectl apply -f ${KNATIVE_RELEASES}/net-kourier/previous/${KOURIER_VERSION}/kourier.yaml
+            kubectl wait deployment --all -n knative-serving --for=condition=Available --timeout=300s
+            kubectl wait deployment --all -n kourier-system --for=condition=Available --timeout=300s
+            kubectl patch configmap/config-network -n knative-serving --type merge -p '{"data":{"ingress-class":"kourier.ingress.networking.knative.dev"}}'
+            # Without a domain Knative makes the services cluster-local and Kourier does not expose them
+            kubectl patch configmap/config-domain -n knative-serving --type merge -p '{"data":{"127.0.0.1.sslip.io":""}}'
+      - run:
+          name: Deploy and Test on Knative
+          command: |
+            # Use a separate tag, so the build does not overwrite the published image
+            mvn clean verify -Pknative -pl chapter-7/sample-quarkus-k8s-ch7 -Dquarkus.container-image.tag=ci
+      - run:
+          name: Delete Kind Cluster
+          command: |
+            kind delete cluster --name c3
 
 orbs:
   maven: circleci/maven@2.1.1
